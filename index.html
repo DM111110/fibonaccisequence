@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ֆիբոնաչիի հերթականություն</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 10px;
+            background-color: #f4f4f9;
+        }
+        h1 {
+            color: #333;
+        }
+        #fib-result {
+            margin-top: 20px;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        label {
+            font-size: 1em;
+            margin-right: 10px;
+        }
+        input {
+            padding: 5px;
+            font-size: 1em;
+            width: 50px;
+        }
+        button {
+            padding: 5px 15px;
+            font-size: 1em;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+    <p>Գրանցեք թիվ և ստացեք Ֆիբոնաչիի հերթականություն այդ քանակությամբ</p>
+    
+    <label for="numMax">Գրանցեք քանակը:</label>
+    <input type="number" id="numMax" min="1" />
+    <button onclick="generateFibonacci()">Ստեղծել</button>
+
+    <div id="fib-result"></div>
+
+    <script>
+        // Fibonacci function
+        function generateFibonacci() {
+            // Get the input value
+            const numMax = parseInt(document.getElementById('numMax').value, 10);
+
+            if (isNaN(numMax) || numMax <= 0) {
+                alert("Գրանցեք համապատասխան թիվ");
+                return;
+            }
+
+            // Fibonacci sequence calculation
+            let fibArray = [0, 1];
+            let i = 0, j = 1, k = 1, x;
+
+            while (k < numMax) {
+                x = i + j;
+                fibArray.push(x);
+                i = j;
+                j = x;
+                k++;
+            }
+
+            // Display the Fibonacci sequence on the page
+            document.getElementById('fib-result').innerText = 'Ֆիբոնաչիի հերթականություն: ' + fibArray.join(', ');
+        }
+    </script>
+
+</body>
+</html>
